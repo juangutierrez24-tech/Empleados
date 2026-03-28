@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Empleados</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(135deg, #f5f5f5, #e0e0e0);
+        }
+
+        .container {
+            width: 85%;
+            margin: 40px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0px 5px 20px rgba(0,0,0,0.15);
+            animation: fadeIn 0.6s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from {opacity: 0; transform: translateY(10px);}
+            to {opacity: 1; transform: translateY(0);}
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            margin: 20px 0;
+        }
+
+        .btn {
+            padding: 8px 14px;
+            border-radius: 6px;
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+        .btn:hover {
+            opacity: 0.8;
+        }
+
+        .btn-add { background: #4CAF50; }
+        .btn-edit { background: #2196F3; }
+        .btn-delete { background: #e53935; }
+
+        input {
+            padding: 8px;
+            width: 200px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: #4CAF50;
+            color: white;
+            padding: 12px;
+        }
+
+        td {
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+            text-align: center;
+        }
+
+        tr:hover {
+            background: #f1f1f1;
+        }
+
+        .empty {
+            text-align: center;
+            color: gray;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Lista de Empleados</h2>
+
+    <div class="top-bar">
+
+        <!-- 🔍 BUSCADOR -->
+        <form method="get" action="/">
+            <input type="text" name="keyword" placeholder="Buscar por nombre..."
+                   th:value="${keyword}">
+            <button type="submit" class="btn btn-edit">Buscar</button>
+        </form>
+
+        <!-- ➕ AGREGAR -->
+        <a href="/add" class="btn btn-add">+ Agregar</a>
+
+    </div>
+
+    <table th:if="${employees != null and !employees.isEmpty()}">
+
+        <tr>
+            <th>Nombre</th>
+            <th>Apellido</th>
+            <th>Email</th>
+            <th>Acciones</th>
+        </tr>
+
+        <tr th:each="emp : ${employees}">
+            <td th:text="${emp.firstName}"></td>
+            <td th:text="${emp.lastName}"></td>
+            <td th:text="${emp.email}"></td>
+            <td>
+                <!-- ✏️ EDITAR -->
+                <a th:href="@{/edit/{id}(id=${emp.id})}" class="btn btn-edit">Editar</a>
+
+                <!-- 🗑️ ELIMINAR -->
+                <a th:href="@{/delete/{id}(id=${emp.id})}"
+                   class="btn btn-delete"
+                   onclick="return confirm('¿Seguro que quieres eliminar este empleado?')">
+                   Eliminar
+                </a>
+            </td>
+        </tr>
+
+    </table>
+
+    <p class="empty" th:if="${employees == null or employees.isEmpty()}">
+        No hay empleados 👀
+    </p>
+
+</div>
+
+</body>
+</html>
